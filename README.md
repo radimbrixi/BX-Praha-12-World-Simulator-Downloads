@@ -1,4 +1,11 @@
-# BX Praha 12 World Simulator
+<h1>
+  <a href="https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="snimky/logo-20j.png">
+      <img src="snimky/logo-20j-svetle.png" width="424" alt="BX Praha 12 World Simulator">
+    </picture>
+  </a>
+</h1>
 
 **Vývojová alfa · 0.26.12.19.1 · Windows x64 · Čeština**
 

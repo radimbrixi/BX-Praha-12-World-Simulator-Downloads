@@ -58,3 +58,7 @@ Herní ZIP obsahuje bezplatnou strojově čitelnou kopii odvozených dat OpenStr
 * **Expansion.bin.gz** začíná textem `P12-Roads-1`, třemi bloky bodů pro trasy, blokem cest, blokem domů a blokem obrysů vody, každý obrys je blok bodů. Cesta obsahuje ID Int64, název a druh jako dva texty, šířku Float32, úroveň Int32, příznaky mostu, tunelu a jednosměrnosti a blok bodů.
 * **Sapa.bin.gz** začíná textem `SAPA-2` a rastrem výšek o velikosti 641 × 1025 hodnot UInt16. Následuje blok domů, blok cest a blok bodů přechodů. Cesta obsahuje ID Int64, název a druh, šířku Float32, příznak jednosměrnosti a blok bodů.
 * **Strakonicka.bin.gz** začíná textem `Strakonicka-1`. Následuje blok cest. Každá obsahuje ID Int64, název, druh, počet pruhů Int32, text směrů odbočení, příznaky jednosměrnosti, mostu a tunelu, šířku Float32 a blok trojic Float32 (X, Y, Z). Za cestami leží šest tras, každá jako blok ID Int64. Záporné ID znamená opačný směr.
+
+## Anglické hlasy v Komořanech
+
+Zdrojem je [Piper en_GB VCTK medium](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_GB/vctk/medium/MODEL_CARD). Trénovací sada [CSTR VCTK 0.92](https://datashare.ed.ac.uk/handle/10283/3443) od Junichiho Yamagishiho, Christophe Veauxe a Kirsten MacDonald je pod licencí [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Model vznikl doladěním hlasu Cori Samuel z Hi-Fi TTS. Pro hru generujeme nové věty a ukládáme je v mono ADPCM 22 050 Hz. Hráče namlouvá p226 a v pořadí dek 72 až 78 mluví p225, p228, p229, p231, p240, p250 a p257.

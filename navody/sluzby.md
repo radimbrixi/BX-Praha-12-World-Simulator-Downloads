@@ -2,7 +2,11 @@
 
 # Zásahy, náklad a volný čas
 
-Vývojová alfa **0.26.12.19.1**. Zkratky pro výběr činnosti platí na úvodní obrazovce. Za jízdy otevři **F1** a vyber skupinu.
+Vývojová alfa **0.26.12.22.1**. Zkratky pro výběr činnosti platí na úvodní obrazovce. Za jízdy otevři **F1** a vyber skupinu.
+
+## Vltava a sport
+
+Koupaliště v Komořanech otevři přes **F1 → K**. U kánoe zvol **G** pro volnou plavbu nebo **E** pro slalom. [Návod a snímky](skore.md#nové-činnosti) ukazují také golf v Hodkovičkách, Pirátí zátoku a karavany Na Mlejnku.
 
 ## Sanitka na čas
 
@@ -127,7 +131,7 @@ Veřejný ZIP obsahuje sedm krátkých textů ze série *Zápisky z hájovny*, o
 
 ## Pokrok
 
-**F1 → S** otevře SCORE. Ve sbírce je [106 činností](skore.md), [192 úkolů, 7 časových trofejí a 12 výzev navíc](ukoly.md). Záložky měníš přes **Tab** nebo **1–4**. Šipkami vyber řádek a přes **Enter** zobraz detail. Za první vyzkoušení činnosti a dokončení úkolů dostáváš XP.
+**F1 → S** otevře SCORE. Ve sbírce je [112 činností](skore.md), [196 úkolů, 7 časových trofejí a 12 výzev navíc](ukoly.md). Záložky měníš přes **Tab** nebo **1–4**. Šipkami vyber řádek a přes **Enter** zobraz detail. Za první vyzkoušení činnosti a dokončení úkolů dostáváš XP.
 
 Když poprvé vyzkoušíš novou činnost, zlaté číslo se zvětší a vrátí se do horní lišty. Samotné přičtení XP ani návrat do uložené hry oslavu nespustí. [Přenos uloženého postupu](instalace.md#uložený-postup)
 

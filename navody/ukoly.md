@@ -2,11 +2,11 @@
 
 # Jak získat trofeje ve SCORE
 
-Za první vyzkoušení činnosti přibude bod v horním počítadle **SCORE**. Je jich [celkem 106](skore.md). Na této stránce najdeš další tři záložky. V každé začíná číslování znovu od jedničky.
+Za první vyzkoušení činnosti přibude bod v horním počítadle **SCORE**. Je jich [celkem 112](skore.md). Na této stránce najdeš další tři záložky. V každé začíná číslování znovu od jedničky.
 
 | Ve hře | Co najdeš v návodu | Co se počítá |
 |---|---|---|
-| **F1 → S → 2** | [192 úkolů](#úkoly) | Dokončené jízdy, předání, zásahy a další cíle |
+| **F1 → S → 2** | [196 úkolů](#úkoly) | Dokončené jízdy, předání, zásahy a další cíle |
 | **F1 → S → 3** | [7 časových trofejí](#čas-ve-hře) | Minuty hraní |
 | **F1 → S → 4** | [12 výzev navíc](#navíc) | Poslech a meditace |
 
@@ -23,9 +23,10 @@ Poslední sloupec uvádí postupně **bronz / stříbro / zlato**. Když je uved
 | 1–10 | [Policejní případy](#hlídky) | 101–112 | [Přeprava vozů](#nákladní-vlaky) |
 | 11–19 | [Výjezdy hasičů](#hasiči) | 113–150 | [Posun](#posun) |
 | 20–55 | [Svozové okruhy](#svoz) | 151–162 | [Výlety](#trasy-a-tunel) |
-| 56–80 | [Sanitka](#sanitka) | 163–174 | [Drezína, metro a vlaky](#kolejová-doprava) |
-| 81–92 | [Vyklízení, taxi a GAZ](#zakázky) | 175–189 | [Meditace a létání](#les-a-točná) |
-| 93–100 | [Doručování](#kurýr) | 190–192 | [Cestující](#obsluha-zastávek) |
+| 56–80 | [Sanitka](#sanitka) | 163–175 | [Drezína, metro a vlaky](#kolejová-doprava) |
+| 81–92 | [Vyklízení, taxi a GAZ](#zakázky) | 176–190 | [Meditace a létání](#les-a-točná) |
+| 93–100 | [Doručování](#kurýr) | 191–193 | [Cestující](#obsluha-zastávek) |
+| | | 194–196 | [Komořany](#komořany) |
 
 ## Hlídky
 
@@ -266,10 +267,11 @@ Při mytí zapni vodu přes **X** už před koncem výchozího nástupiště. Vy
 | 168 | Nové Dvory → Libuš | MUV 69, linka D. Umyj celý vybraný úsek a zastav ve stanici Libuš. | 1 / 3 / 5 |
 | 169 | Obsluž všech deset stanic | Na lince D zastav u všech deseti nástupišť. Otevři dveře, vyčkej na cestující a před rozjezdem zavři přes E. | 1 / 3 / 5 |
 | 170 | Převez náklad přes Branický most | Vyjeď s Peršingem 163. Převez náklad po mostě a v cíli potvrď vykládku. | 1 / 3 / 5 |
-| 171 | Obilí ze Zbraslavi do Krče | S lokomotivou 714 dovez tři kryté vozy přes Braník a vyčkej na vykládku v Krči. | 1 / 3 / 5 |
-| 172 | Z Braníka do Krče | Převezmi patrový vlak se 754. V Braníku nech lidi nastoupit a v Krči je nech vystoupit. | 1 / 3 / 5 |
-| 173 | Přes most Inteligence | Vyber soupravu i směr mezi Prahou-Krčí a Velkou Chuchlí. Dokonči přepravu cestujících přes most. | 1 / 3 / 5 |
-| 174 | Ze Zbraslavi až do Krče | Se S8 na cestě do Krče obsluž všech pět stanic včetně první a poslední. | 1 / 3 / 5 |
+| 171 | Nová souprava pro linku C | Ve Zbraslavi převezmi lokomotivu 714 a odvez pět vozů M1 přes Braník a Krč do depa Kačerov. | 1 / 3 / 5 |
+| 172 | Obilí ze Zbraslavi do Krče | S lokomotivou 714 dovez tři kryté vozy přes Braník a vyčkej na vykládku v Krči. | 1 / 3 / 5 |
+| 173 | Z Braníka do Krče | Převezmi patrový vlak se 754. V Braníku nech lidi nastoupit a v Krči je nech vystoupit. | 1 / 3 / 5 |
+| 174 | Přes most Inteligence | Vyber soupravu i směr mezi Prahou-Krčí a Velkou Chuchlí. Dokonči přepravu cestujících přes most. | 1 / 3 / 5 |
+| 175 | Ze Zbraslavi až do Krče | Se S8 na cestě do Krče obsluž všech pět stanic včetně první a poslední. | 1 / 3 / 5 |
 
 ## Les a Točná
 
@@ -277,21 +279,21 @@ U letadel přidej výkon přes **W**. Vystoupej aspoň **15 m** nad zem, potom s
 
 | Č. | Název ve hře | Co udělat | Hotovo × |
 |---:|---|---|---:|
-| 175 | Tři úklony a lotos | U špalku přes E začni meditaci. Nech postavu dokončit tři úklony a usednout do lotosu. | 1 / 3 / 5 |
-| 176 | Lockheed Electra L-10A | V hangáru vyber **Lockheed Electra L-10A**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 177 | AT-6C Harvard | V hangáru vyber **AT-6C Harvard**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 178 | Hawker Hurricane Mk.II | V hangáru vyber **Hawker Hurricane Mk.II**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 179 | Spitfire Mk.IXe • SL633 | V hangáru vyber **Spitfire Mk.IXe • SL633**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 180 | Sokol M1C | V hangáru vyber **Sokol M1C**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 181 | Praga E-114M | V hangáru vyber **Praga E-114M**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 182 | Avia BH-1 | V hangáru vyber **Avia BH-1**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 183 | Avia BH-5 | V hangáru vyber **Avia BH-5**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 184 | Aero C-104S | V hangáru vyber **Aero C-104S**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 185 | Beech Bonanza B35 | V hangáru vyber **Beech Bonanza B35**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 186 | Boeing Stearman | V hangáru vyber **Boeing Stearman**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 187 | Waco YKS-6 | V hangáru vyber **Waco YKS-6**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 188 | Andula • Antonov An-2P | V hangáru vyber **Andula • Antonov An-2P**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
-| 189 | Vrtulník • Točná | Vystoupej přes W do 15 m nebo výš a vrať se na plochu s písmenem H. | 1 / 2 / 3 |
+| 176 | Tři úklony a lotos | U špalku přes E začni meditaci. Nech postavu dokončit tři úklony a usednout do lotosu. | 1 / 3 / 5 |
+| 177 | Lockheed Electra L-10A | V hangáru vyber **Lockheed Electra L-10A**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 178 | AT-6C Harvard | V hangáru vyber **AT-6C Harvard**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 179 | Hawker Hurricane Mk.II | V hangáru vyber **Hawker Hurricane Mk.II**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 180 | Spitfire Mk.IXe • SL633 | V hangáru vyber **Spitfire Mk.IXe • SL633**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 181 | Sokol M1C | V hangáru vyber **Sokol M1C**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 182 | Praga E-114M | V hangáru vyber **Praga E-114M**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 183 | Avia BH-1 | V hangáru vyber **Avia BH-1**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 184 | Avia BH-5 | V hangáru vyber **Avia BH-5**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 185 | Aero C-104S | V hangáru vyber **Aero C-104S**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 186 | Beech Bonanza B35 | V hangáru vyber **Beech Bonanza B35**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 187 | Boeing Stearman | V hangáru vyber **Boeing Stearman**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 188 | Waco YKS-6 | V hangáru vyber **Waco YKS-6**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 189 | Andula • Antonov An-2P | V hangáru vyber **Andula • Antonov An-2P**. Po vzletu dosáhni 15 m a přistaň na dráze. | 1 / 2 / 3 |
+| 190 | Vrtulník • Točná | Vystoupej přes W do 15 m nebo výš a vrať se na plochu s písmenem H. | 1 / 2 / 3 |
 
 ## Obsluha zastávek
 
@@ -299,9 +301,17 @@ Každý řádek počítá samostatně úspěšně obsloužená místa. K další
 
 | Č. | Název ve hře | Co udělat | Hotovo × |
 |---:|---|---|---:|
-| 190 | Autobus | Zastav u označníku, otevři dveře a vyčkej na konec výstupu i nástupu. | 1 / 10 / 30 |
-| 191 | Tramvaj | U nástupiště otevři dveře a počkej, až přes ně projdou všichni cestující. | 1 / 10 / 30 |
-| 192 | Osobní vlak S8 | Zastav u nástupiště S8, otevři dveře naplno a před rozjezdem je zavři. | 1 / 10 / 30 |
+| 191 | Autobus | Zastav u označníku, otevři dveře a vyčkej na konec výstupu i nástupu. | 1 / 10 / 30 |
+| 192 | Tramvaj | U nástupiště otevři dveře a počkej, až přes ně projdou všichni cestující. | 1 / 10 / 30 |
+| 193 | Osobní vlak S8 | Zastav u nástupiště S8, otevři dveře naplno a před rozjezdem je zavři. | 1 / 10 / 30 |
+
+## Komořany
+
+| Č. | Název ve hře | Co udělat | Hotovo × |
+|---|---|---|---|
+| 194 | Ztráty pod hladinou | Vylov dětem v Komořanech potápěčské brýle a padesátikorunu. | 1 / 3 / 5 |
+| 195 | Dopádluj k mostu Inteligence | Na jižním konci pláže nasedni přes G a při volné plavbě dojeď k mostu. | 1 / 3 / 5 |
+| 196 | Dokonči slalom na Vltavě | U kánoe stiskni E a dojeď do cíle závodu na čas. | 1 / 3 / 5 |
 
 ## Čas ve hře
 

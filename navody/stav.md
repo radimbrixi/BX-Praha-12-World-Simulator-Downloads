@@ -1,8 +1,15 @@
 [← Domů](../README.md) · [Stažení](instalace.md)
 
-# Co je ve vývojové alfě 0.26.12.19.1
+# Co je ve vývojové alfě 0.26.12.22.1
 
 Herní svět soustředí podrobné ulice a provozovny do Prahy 12. Do okolí pokračují vybrané silnice a železniční tratě. Metro pokrývá linky A, B, C a herní podobu plánované linky D. U části stanic je hranice světa u výstupních dveří. Stavba a provoz D ve hře jsou fikce podle návrhů.
+
+## Novinky 22. prosince
+
+- Na koupališti v Komořanech můžeš pátrat po ztracených věcech, vyjet v kánoi nebo závodit mezi 36 brankami. U stojanu na kola najdeš sedm nových dek a hostky mluvící anglicky.
+- [Činnosti 107–112](skore.md#nové-činnosti) zahrnují také dopravu vozů metra do Kačerova, karavany, golf a Pirátí zátoku. Převoz M1 má číslo 171 v [úkolech](ukoly.md#kolejová-doprava). Starší úkoly od tohoto čísla se posunuly o jednu pozici.
+- Upravili jsme šipky, dělicí čáry, přechody, větvení u Hornbachu a stromy na Československého exilu. Na železnici jsme opravili zarážedla v průběžné koleji, okolí Chuchelského tunelu a zvuk kol.
+- [Průvodce pro Windows](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.22.1/BX-Praha-12-Pruvodce-SCORE-0.26.12.22.1.html) se všemi 112 činnostmi a 128 obrázky lze číst bez internetu. Webová hra má vlastní verzi.
 
 ## Novinky 19. prosince
 
@@ -42,7 +49,7 @@ Přehled shrnuje zkoušky průchodnosti, ovládání a zvuku z různých fází 
 | Pepa a Venca | 16 800 kontrol úchopu madel v šesti režimech. Při 74 km/h ještě stojí na stupátkách, při 74,01 km/h už vlají. |
 | [Počítač v bytě](pocitac.md) | Cesta ke stolu i zpět ve všech 35 bytech. BIOS, výběr her, komentář hostitelky s titulky, přiblížení a návrat přes Pause v rozlišeních 1280 × 720, 1920 × 1080 a 3840 × 2160. |
 | [Podpora](../PODPORA.md) | Ověřené načtení kódu z obrázků 142 ploch metra a 19 nových míst v ulicích ve třech rozlišeních. |
-| [SCORE podle čísel](skore.md) | Názvy a pořadí všech 106 činností i [ostatních 211 řádků](ukoly.md) odpovídají výpisu hry. Kontrola textu neznamená odehrání každé úrovně na zlato. |
+| [SCORE podle čísel](skore.md) | Názvy a pořadí všech 112 činností i [ostatních 215 řádků](ukoly.md) odpovídají výpisu hry. Kontrola textu neznamená odehrání každé úrovně na zlato. |
 | SCORE, zavřít a znovu načíst | Obnoveno 10 činností a 525 XP. Oslava se při načtení nezopakovala. |
 | Oba výtahy, změna ukazatele a zvuku | 13 zastavení na kabinu. Do obou výtahů lze dojít od každého vchodu. |
 | Výstraha na C, od stisku E při požadavku na jízdu | Kontrolka 1,74 s, křídla 5,82 s, doraz 7,06 s, odbrzdění 7,28 s, rozjezd 7,36 s. |
@@ -77,4 +84,4 @@ Při výstupu v patře bys měl vidět dvě okna a vlevo dveře ke schodům. Vra
 
 Do [nové připomínky](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/issues/new) napiš číslo verze, místo, směr jízdy, typ vozu, poslední stisknutou klávesu a výsledek, který jsi čekal. Pomůže snímek s viditelným názvem zastávky. U zvuku přidej, při jakém pohybu měl zaznít.
 
-**Číslování vydání** používá formát `0.RR.MM.DD.pořadí`. Úvodní 0 označuje vývojovou alfu. Číslo 0.26.12.19.1 patří prvnímu sestavení z 19. prosince 2026.
+**Číslování vydání** používá formát `0.RR.MM.DD.pořadí`. Úvodní 0 označuje vývojovou alfu. Číslo 0.26.12.22.1 patří prvnímu sestavení z 19. prosince 2026.

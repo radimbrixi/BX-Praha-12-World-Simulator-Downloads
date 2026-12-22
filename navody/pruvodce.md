@@ -1,11 +1,11 @@
 [← Domů](../README.md) · [Stažení a instalace](instalace.md) · [Metro a železnice](koleje.md) · [Služby](sluzby.md)
 
 # BX Praha 12 World Simulator
-## Průvodce verzí 0.26.12.19.1 pro Windows
+## Průvodce verzí 0.26.12.22.1 pro Windows
 
-[Hraní v prohlížeči](web.md) · [Doporučená cesta všemi 106 činnostmi se snímky](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/#pruvodce)
+[Windows · průvodce 112 činnostmi ke stažení](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.22.1/BX-Praha-12-Pruvodce-SCORE-0.26.12.22.1.html) · [Hraní v prohlížeči](web.md) · [Webová hra · 106 činností](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/#pruvodce)
 
-[106 činností podle čísla](skore.md) · [192 úkolů a další trofeje](ukoly.md) · [Tankování](#tankování-a-zvuk-motoru) · [21 her v bytě 32](hry.md) · [Uložení postupu](#postup)
+[112 činností podle čísla](skore.md) · [196 úkolů a další trofeje](ukoly.md) · [Tankování](#tankování-a-zvuk-motoru) · [21 her v bytě 32](hry.md) · [Uložení postupu](#postup)
 
 **Chceš si hned vyzkoušet novinky?** Stiskni **F1**, vyber **Pěšky a po okolí** a stiskni **PgDn**. První tři čísla tě vezmou ke koním, další dvě do kostelů. Šestka vede do Nečovy, sedmička ke strojovně výtahů a **8** tě postaví k terči v [Club Baru Pomeranč](skore.md#71-šipky--club-bar-pomeranč). Přes **E** si zahraješ šipky. **9** vede do [Kina Modřany](skore.md#72-kino-modřany). Až se v 17. řadě usadíš, stiskni **mezerník**. Do Plovdivské na návštěvu se dostaneš devítkou z první stránky. Tam začíná i cesta [za guruem](#jak-se-setkat-s-guruem).
 

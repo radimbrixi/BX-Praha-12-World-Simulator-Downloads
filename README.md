@@ -7,11 +7,13 @@
   </a>
 </h1>
 
-**Vývojová alfa · 0.26.12.19.1 · Windows x64 · Čeština**
+**Vývojová alfa · 0.26.12.22.1 · Windows x64 · Čeština**
+
+Vypluj v kánoi z Komořan, dovez novou soupravu M1 do Kačerova nebo si zahraj golf. [Šest nových činností](navody/skore.md#nové-činnosti) najdeš na konci sbírky SCORE. [Přehled vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.22.1)
 
 **[Oficiální stránka hry](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/)** &nbsp; · &nbsp; **[▶ Hrát celé město · webová beta](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/?world)** &nbsp; · &nbsp; **[▶ Hrát pouze metro](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/)** &nbsp; · &nbsp; **[DONATE](PODPORA.md)**
 
-[**Obrázkový průvodce všemi 106 body SCORE**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/) · [Průvodce SCORE ke stažení · HTML · 28,4 MB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.19.1/BX-Praha-12-Pruvodce-SCORE-0.26.12.19.1.html) · [První spuštění webu, ovládání a uložení](navody/web.md) · [Novinky ve vydání](navody/stav.md)
+[**Webová hra · 106 činností**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/) · [Windows · 112 činností · offline HTML · 30,3 MB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.22.1/BX-Praha-12-Pruvodce-SCORE-0.26.12.22.1.html) · [První spuštění webu, ovládání a uložení](navody/web.md) · [Novinky ve vydání](navody/stav.md)
 
 **Celé město** si můžeš vyzkoušet na počítači v Brave. Při prvním spuštění se stránka jednou sama obnoví, stáhne přibližně **970 MB** a několik minut připravuje scénu. Při načítání si můžeš číst průvodce pod ukazatelem. Po dočtení stiskni nahoře **Hrát**. Když necháš průvodce být, hra se spustí sama. Kliknutím do hry povolíš zvuk. Pro kolo stiskni **1** a podrž **W**, mapu otevřeš přes **M** a další činnosti přes **F1**. Skóre se ukládá v prohlížeči.
 
@@ -23,7 +25,7 @@
 
 Vyjeď ze Sofijského náměstí na kole, převezmi tramvaj a v Libuši dojdi na nástupiště metra D. Na Pankráci můžeš přestoupit na C nebo v Krči pokračovat jako strojvedoucí. Hra spojuje průzkum Prahy 12 s řízením vozidel, přepravou cestujících, prací městských služeb a létáním z Točné.
 
-**[Stáhnout hru pro Windows · ZIP 1,82 GB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.19.1/BX-Praha-12-Simulator-0.26.12.19.1-Windows-x64.zip)** &nbsp; · &nbsp; [Všechna vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases) &nbsp; · &nbsp; [Instalace na Windows](navody/instalace.md)
+**[Stáhnout hru pro Windows · ZIP 2,11 GB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.22.1/BX-Praha-12-Simulator-0.26.12.22.1-Windows-x64.zip)** &nbsp; · &nbsp; [Instalátor MSI · 1,81 GB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.22.1/BX-Praha-12-0.26.12.22.1-x64.msi) &nbsp; · &nbsp; [Všechna vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases) &nbsp; · &nbsp; [Instalace na Windows](navody/instalace.md)
 
 **[DONATE · Podpoř autora našeho Matrixu](PODPORA.md)** &nbsp; · &nbsp; [Podmínky hraní](LICENSE.md) &nbsp; · &nbsp; [Autoři a zdroje](CREDITS.md)
 
@@ -49,8 +51,8 @@ Pro první bod stačí zkusit jednu činnost. Například v Plovdivské se zapo�
 
 | Klávesa | Návod podle čísla | Co se počítá |
 |---|---|---|
-| **1** | [Všech 106 činností](navody/skore.md) | Za první vyzkoušení přidáš bod do horního počítadla SCORE. |
-| **2** | [192 úkolů](navody/ukoly.md#úkoly) | Dokonči konkrétní jízdu, případ, zásah nebo zakázku. |
+| **1** | [Všech 112 činností](navody/skore.md) | Za první vyzkoušení přidáš bod do horního počítadla SCORE. |
+| **2** | [196 úkolů](navody/ukoly.md#úkoly) | Dokonči konkrétní jízdu, případ, zásah nebo zakázku. |
 | **3** | [7 časových trofejí](navody/ukoly.md#čas-ve-hře) | Započítává se čas strávený hraním. |
 | **4** | [12 výzev navíc](navody/ukoly.md#navíc) | Poslechni si celé rozhovory, rozezni gong nebo medituj. |
 
@@ -61,8 +63,8 @@ Pro první bod stačí zkusit jednu činnost. Například v Plovdivské se zapo�
 
 ## První spuštění
 
-1. Balíček si stáhni bez přihlášení. V [Assets u vydání 0.26.12.19.1](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.19.1) vyber **BX-Praha-12-Simulator-0.26.12.19.1-Windows-x64.zip**. Automatický archiv „Source code“ obsahuje zdejší návody a obrázky.
-2. V Průzkumníku zvol **Extrahovat vše** do nové zapisovatelné složky. Nech pohromadě všechny rozbalené složky včetně `Game`, `Runtime` a skryté složky `.data`. Po rozbalení zabírá hra asi 1,93 GB. Godot i .NET jsou uvnitř balíčku. Při prvním spuštění může Windows potřebovat internet pro ověření podpisu.
+1. Balíček si stáhni bez přihlášení. V [Assets u vydání 0.26.12.22.1](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.22.1) vyber **BX-Praha-12-Simulator-0.26.12.22.1-Windows-x64.zip**. Automatický archiv „Source code“ obsahuje zdejší návody a obrázky.
+2. V Průzkumníku zvol **Extrahovat vše** do nové zapisovatelné složky. Nech pohromadě všechny rozbalené složky včetně `Game`, `Runtime` a skryté složky `.data`. Po rozbalení zabírá hra asi 2,22 GB. Godot i .NET jsou uvnitř balíčku. Při prvním spuštění může Windows potřebovat internet pro ověření podpisu.
 3. Dvojklikem spusť **BX Praha 12 Simulator.cmd**. Při prvním načtení dej hře čas na sestavení ulic. V titulku vývojové verze se může objevit „DEBUG“.
 4. **Enter** začne na Sofijském náměstí. **F1** otevře rozcestník. **← →** mění skupinu, **↑ ↓** vybírá činnost a **Enter** ji spustí. Aktuální ovládání zobrazíš přes **Esc**.
 
@@ -128,7 +130,7 @@ Po [radnici](navody/mesto.md#schody-na-radnici) teď můžeš chodit po schodech
 
 ## Rozsah a přesnost
 
-V této verzi je **106 činností, 192 úkolů, 7 časových trofejí a 12 výzev navíc**. Otevři **F1 → S** a vyber si další úkol. Postup se ukládá do složky `Saves`. Při přenosu na druhý počítač ji přenes zvlášť.
+V této verzi je **112 činností, 196 úkolů, 7 časových trofejí a 12 výzev navíc**. Otevři **F1 → S** a vyber si další úkol. Postup se ukládá do složky `Saves`. Při přenosu na druhý počítač ji přenes zvlášť.
 
 [Co už bylo otestováno a kde model ještě nesedí](navody/stav.md) · [Zdroje a přesnost](navody/stav.md#podklady) · [Hlášení chyb](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/issues/new)
 

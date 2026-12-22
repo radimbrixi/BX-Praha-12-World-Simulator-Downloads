@@ -4,6 +4,10 @@
 
 [Jak najít dozorčí, koupit jízdenku a vrátit se k Brejlovci v Krči](pruvodce.md#za-dozorčí-a-vlakem-na-můstek)
 
+## Převoz M1 do depa Kačerov
+
+Přes **F1 → F8 → 0** převezmi ve Zbraslavi lokomotivu 714 a pět vozů M1. Pokračuj přes Braník a Krč na spojku do depa Kačerov. Sleduj cíl na displeji v kabině. Za vyzkoušení přibude činnost 109, za dokončení úkol 171.
+
 ## Přestup v Libuši
 
 Zastav s tramvají v zastávce **Libuš**, otevři dveře přes **E** a po úplném otevření stiskni **F**. Dojdi k portálu označenému D. Projdi dveřmi, sestup po pravém eskalátoru a pokračuj na nástupiště. U otevřených dveří vlaku funguje zase **F**. Podle výchozí polohy tramvaje se vzdálenost liší.

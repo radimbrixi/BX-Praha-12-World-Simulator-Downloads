@@ -1,6 +1,6 @@
-[← Domů](../README.md) · [Průvodce](pruvodce.md) · [Město](mesto.md) · [Služby a výlety](sluzby.md) · [Metro a železnice](koleje.md) · [192 úkolů a další trofeje](ukoly.md) · [Uložení postupu](pruvodce.md#postup)
+[← Domů](../README.md) · [Průvodce](pruvodce.md) · [Město](mesto.md) · [Služby a výlety](sluzby.md) · [Metro a železnice](koleje.md) · [196 úkolů a další trofeje](ukoly.md) · [Uložení postupu](pruvodce.md#postup)
 
-# Jak získat všech 106 bodů SCORE
+# Jak získat všech 112 bodů SCORE
 
 **Chybí ti jedno číslo?** Otevři **F1 → S → 1**. V záložce **Činnosti** najdeš vlevo stejná čísla jako v tomto návodu. Klávesou **Home** se vrať na začátek, přes **PgDn** listuj po osmi a šipkami **↑ ↓** vyber řádek. První **Enter** ukáže detail, druhý činnost spustí. Tím opustíš rozehranou aktivitu.
 
@@ -14,12 +14,13 @@ Třeba **63** je návštěva v Plovdivské. Ze začátku seznamu stiskni sedmkr�
 | 20–26 | [Svoz a vyklízení](#svoz) | 75–76 | [Úřady](#urady) |
 | 27–35 | [Ulice a rozvoz](#ulice) | 77–81 | [Metro a drezína](#metro) |
 | 36–44 | [Vlaky](#vlaky) | 82–106 | [Sanitka](#sanitka) |
+| | | 107–112 | [Kánoe, M1, karavany a sport](#nové-činnosti) |
 
 ## Jak poznáš, že se činnost započítala
 
 Při prvním vyzkoušení přibude v horní liště **1 bod SCORE a 25 XP**. Na obrazovce se zvětší zlaté číslo. Ukazuje celkový počet vyzkoušených činností. Můžeš je dělat v libovolném pořadí s výjimkou zamčených úrovní sanitky.
 
-V **F1 → S → 1** zůstane u činnosti první hvězda. V detailu se počítají pokusy. Při dalším hraní stejné činnosti už znovu nedostaneš bod do 106. Výsledek mise, třeba odvoz pacienta, najdeš zvlášť pod **F1 → S → 2** v záložce **Úkoly**. Jedna cesta ti může přinést více různých bodů. Když například potvrdíš v jízdním řádu autobus, vyzkoušíš zároveň jízdní řád i autobus.
+V **F1 → S → 1** zůstane u činnosti první hvězda. V detailu se počítají pokusy. Při dalším hraní stejné činnosti už znovu nedostaneš bod do 112. Výsledek mise, třeba odvoz pacienta, najdeš zvlášť pod **F1 → S → 2** v záložce **Úkoly**. Jedna cesta ti může přinést více různých bodů. Když například potvrdíš v jízdním řádu autobus, vyzkoušíš zároveň jízdní řád i autobus.
 
 **Jak číst zkratky níže.** Po **F1** klikni vlevo na uvedenou skupinu nebo na ni přejdi přes **← →**. Teprve potom stiskni číslo vpravo. Funguje i kliknutí na řádek. U některých voleb se ještě otevře nabídka vozu, spoje či zakázky. Nech hru po výběru chvíli běžet se zavřenou mapou.
 
@@ -1161,12 +1162,62 @@ Předposlední převoz. Po návratu vyčkej, až pacient skutečně projde do po
 
 Poliklinika Modřany → **Hrazanská** · Točná · **5 795 m** · limit **9:56**
 
-Nejdelší výjezd. Po přidělení Hrazanské zkontroluj číslo 106 ve sbírce. Pro poslední úkol ještě dokonči předání u polikliniky.
+Nejdelší výjezd. Po přidělení Hrazanské zkontroluj číslo 106 ve sbírce. Pro poslední úkol sanitky ještě dokonči předání u polikliniky.
 
 ![Sanitka na místě vyzvednutí · Hrazanská](../snimky/score-106.jpg)
+
+## Nové činnosti
+
+### 107. Volná plavba v kánoi
+
+**F1 → K, u lodi G** · Komořany
+
+Na jižním okraji pláže nasedni do kánoe a vypluj k mostu Inteligence. W zabírá, S brzdí a couvá. Zatáčíš pomocí A a D. Kameru přepíná C, na pláž se vrátíš přes R.
+
+![Volná plavba v kánoi](../snimky/score-107.jpg)
+
+### 108. Slalom na Vltavě
+
+**F1 → K, u lodi E** · Komořany
+
+Projeď 36 branek v pořadí. Každá vynechaná branka přidá pět sekund. Na hraně jezu uvidíš mezičas, v cíli můžeš přes E vystoupit na sjezd.
+
+![Slalom na Vltavě](../snimky/score-108.jpg)
+
+### 109. Přivézt novou soupravu M1 do depa Kačerov
+
+**F1 → F8 → 0** · Železnice
+
+Ve Zbraslavi převezmi lokomotivu 714 s pěti vozy metra. Vlak veď přes Braník a Krč až na spojku do depa Kačerov. Řiď se cílem v kabině.
+
+![Přivézt novou soupravu M1 do depa Kačerov](../snimky/score-109.jpg)
+
+### 110. Karavany / Na Mlejnku
+
+**F1 → Pěšky a po okolí → Karavany** · Braník
+
+Projdi do dvora za domem Na Mlejnku 52/1. U pruhované markýzy najdeš prodejnu. Prohlédni si přívěsy a před připojením nech za autem volný prostor.
+
+![Karavany na Mlejnku](../snimky/score-110.jpg)
+
+### 111. Golf Hodkovičky
+
+**F1 → Pěšky a po okolí → Golf Hodkovičky** · Hodkovičky
+
+Před klubovnou sesedni z kola a stiskni E. Na hřišti tě čeká devět jamek s parem 36. Pomocí A a D namiř, pomocí W a S nastav sílu úderu.
+
+![Golf Hodkovičky](../snimky/score-111.jpg)
+
+### 112. Pirátí zátoka
+
+**F1 → Pěšky a po okolí → Pirátí zátoka** · Braník
+
+U brány stiskni E. Můžeš si vybrat minigolf, fotbalgolf, 3D lukostřelbu nebo fotbalové šipky. Na terč míříš pomocí A a D, výšku měníš pomocí W a S.
+
+![Pirátí zátoka](../snimky/score-112.jpg)
 
 ## Když poslední bod nepřibývá
 
 Vrať se na **F1 → S → 1**. Přes **End** přejdi na konec a listuj zpět přes **PgUp**. Hledej řádek bez bronzové hvězdy. Uložení můžeš zkontrolovat tak, že otevřeš detail, vrátíš se do hry a po příštím spuštění se podíváš na počet pokusů. Při přechodu na jiný počítač se řiď [návodem k přenosu uloženého postupu](pruvodce.md#postup).
 
-[↑ Přehled skupin](#jak-získat-všech-106-bodů-score) · [Zpět na hlavní stránku](pruvodce.md)
+[↑ Přehled skupin](#jak-získat-všech-112-bodů-score) · [Zpět na hlavní stránku](pruvodce.md)

@@ -6320,6 +6320,7 @@ var _emscripten_glActiveTexture = _glActiveTexture;
 
 /** @suppress {duplicate } */ var _glAttachShader = (program, shader) => {
  GLctx.attachShader(GL.programs[program], GL.shaders[shader]);
+ GLctx.bxPrograms?.attach(GL.programs[program],GL.shaders[shader]);
 };
 
 var _emscripten_glAttachShader = _glAttachShader;
@@ -6512,6 +6513,7 @@ var _emscripten_glCreateProgram = _glCreateProgram;
 /** @suppress {duplicate } */ var _glCreateShader = shaderType => {
  var id = GL.getNewId(GL.shaders);
  GL.shaders[id] = GLctx.createShader(shaderType);
+ if (GL.shaders[id]) GL.shaders[id].bxType = shaderType;
  return id;
 };
 
@@ -7205,7 +7207,18 @@ var _emscripten_glGetUniformLocation = _glGetUniformLocation;
 
 /** @suppress {duplicate } */ var _glLinkProgram = program => {
  program = GL.programs[program];
- GLctx.linkProgram(program);
+ var prepared = !program.bxCustom && GLctx.bxPrograms?.take(program);
+ if (prepared) {
+  prepared.name = program.name;
+  prepared.maxUniformLength = prepared.maxAttributeLength = prepared.maxUniformBlockNameLength = 0;
+  prepared.uniformIdCounter = 1;
+  GL.programs[program.name] = prepared;
+  GLctx.deleteProgram(program);
+  program = prepared;
+ } else {
+  GLctx.linkProgram(program);
+ }
+ program.bxCustom = true;
  program.uniformLocsById = 0;
  program.uniformSizeAndIdsByName = {};
 };
@@ -7304,6 +7317,7 @@ var _emscripten_glScissor = _glScissor;
  length >>>= 0;
  var source = GL.getSource(shader, count, string, length);
  GLctx.shaderSource(GL.shaders[shader], source);
+ GLctx.bxPrograms?.source(GL.shaders[shader],source);
 }
 
 var _emscripten_glShaderSource = _glShaderSource;
@@ -7394,6 +7408,7 @@ var _emscripten_glTexSubImage3D = _glTexSubImage3D;
  program = GL.programs[program];
  var vars = [];
  for (var i = 0; i < count; i++) vars.push(UTF8ToString(GROWABLE_HEAP_I32()[(((varyings) + (i * 4)) >>> 2) >>> 0]));
+ program.bxCustom = true;
  GLctx.transformFeedbackVaryings(program, vars, bufferMode);
 }
 
@@ -8993,15 +9008,15 @@ var GodotRuntime = {
  },
  heapSub: function(p_heap, p_ptr, p_len) {
   const bytes = p_heap.BYTES_PER_ELEMENT;
-  return p_heap.subarray(p_ptr / bytes, p_ptr / bytes + p_len);
+  return p_heap.subarray((p_ptr >>> 0) / bytes, (p_ptr >>> 0) / bytes + p_len);
  },
  heapSlice: function(p_heap, p_ptr, p_len) {
   const bytes = p_heap.BYTES_PER_ELEMENT;
-  return p_heap.slice(p_ptr / bytes, p_ptr / bytes + p_len);
+  return p_heap.slice((p_ptr >>> 0) / bytes, (p_ptr >>> 0) / bytes + p_len);
  },
  heapCopy: function(p_dst, p_src, p_ptr) {
   const bytes = p_src.BYTES_PER_ELEMENT;
-  return p_dst.set(p_src, p_ptr / bytes);
+  return p_dst.set(p_src, (p_ptr >>> 0) / bytes);
  },
  parseString: function(p_ptr) {
   return UTF8ToString(p_ptr);
@@ -9027,13 +9042,13 @@ var GodotRuntime = {
   const size = p_strings.length;
   const c_ptr = GodotRuntime.malloc(size * 4);
   for (let i = 0; i < size; i++) {
-   GROWABLE_HEAP_I32()[(c_ptr >> 2) + i >>> 0] = GodotRuntime.allocString(p_strings[i]);
+   GROWABLE_HEAP_I32()[(c_ptr >>> 2) + i >>> 0] = GodotRuntime.allocString(p_strings[i]);
   }
   return c_ptr;
  },
  freeStringArray: function(p_ptr, p_len) {
   for (let i = 0; i < p_len; i++) {
-   GodotRuntime.free(GROWABLE_HEAP_I32()[(p_ptr >> 2) + i >>> 0]);
+   GodotRuntime.free(GROWABLE_HEAP_I32()[(p_ptr >>> 2) + i >>> 0]);
   }
   GodotRuntime.free(p_ptr);
  },
@@ -10358,16 +10373,16 @@ function _godot_audio_worklet_start(p_in_buf, p_in_size, p_out_buf, p_out_size, 
 }
 
 function _godot_audio_worklet_state_add(p_state, p_idx, p_value) {
- return Atomics.add(GROWABLE_HEAP_I32(), (p_state >> 2) + p_idx, p_value);
+ return Atomics.add(GROWABLE_HEAP_I32(), (p_state >>> 2) + p_idx, p_value);
 }
 
 function _godot_audio_worklet_state_get(p_state, p_idx) {
- return Atomics.load(GROWABLE_HEAP_I32(), (p_state >> 2) + p_idx);
+ return Atomics.load(GROWABLE_HEAP_I32(), (p_state >>> 2) + p_idx);
 }
 
 function _godot_audio_worklet_state_wait(p_state, p_idx, p_expected, p_timeout) {
- Atomics.wait(GROWABLE_HEAP_I32(), (p_state >> 2) + p_idx, p_expected, p_timeout);
- return Atomics.load(GROWABLE_HEAP_I32(), (p_state >> 2) + p_idx);
+ Atomics.wait(GROWABLE_HEAP_I32(), (p_state >>> 2) + p_idx, p_expected, p_timeout);
+ return Atomics.load(GROWABLE_HEAP_I32(), (p_state >>> 2) + p_idx);
 }
 
 function _godot_js_config_canvas_id_get(p_ptr, p_ptr_max) {

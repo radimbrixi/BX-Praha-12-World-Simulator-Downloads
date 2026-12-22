@@ -6320,7 +6320,6 @@ var _emscripten_glActiveTexture = _glActiveTexture;
 
 /** @suppress {duplicate } */ var _glAttachShader = (program, shader) => {
  GLctx.attachShader(GL.programs[program], GL.shaders[shader]);
- GLctx.bxPrograms?.attach(GL.programs[program],GL.shaders[shader]);
 };
 
 var _emscripten_glAttachShader = _glAttachShader;
@@ -6513,7 +6512,6 @@ var _emscripten_glCreateProgram = _glCreateProgram;
 /** @suppress {duplicate } */ var _glCreateShader = shaderType => {
  var id = GL.getNewId(GL.shaders);
  GL.shaders[id] = GLctx.createShader(shaderType);
- if (GL.shaders[id]) GL.shaders[id].bxType = shaderType;
  return id;
 };
 
@@ -7207,18 +7205,7 @@ var _emscripten_glGetUniformLocation = _glGetUniformLocation;
 
 /** @suppress {duplicate } */ var _glLinkProgram = program => {
  program = GL.programs[program];
- var prepared = !program.bxCustom && GLctx.bxPrograms?.take(program);
- if (prepared) {
-  prepared.name = program.name;
-  prepared.maxUniformLength = prepared.maxAttributeLength = prepared.maxUniformBlockNameLength = 0;
-  prepared.uniformIdCounter = 1;
-  GL.programs[program.name] = prepared;
-  GLctx.deleteProgram(program);
-  program = prepared;
- } else {
-  GLctx.linkProgram(program);
- }
- program.bxCustom = true;
+ GLctx.linkProgram(program);
  program.uniformLocsById = 0;
  program.uniformSizeAndIdsByName = {};
 };
@@ -7317,7 +7304,6 @@ var _emscripten_glScissor = _glScissor;
  length >>>= 0;
  var source = GL.getSource(shader, count, string, length);
  GLctx.shaderSource(GL.shaders[shader], source);
- GLctx.bxPrograms?.source(GL.shaders[shader],source);
 }
 
 var _emscripten_glShaderSource = _glShaderSource;
@@ -7408,7 +7394,6 @@ var _emscripten_glTexSubImage3D = _glTexSubImage3D;
  program = GL.programs[program];
  var vars = [];
  for (var i = 0; i < count; i++) vars.push(UTF8ToString(GROWABLE_HEAP_I32()[(((varyings) + (i * 4)) >>> 2) >>> 0]));
- program.bxCustom = true;
  GLctx.transformFeedbackVaryings(program, vars, bufferMode);
 }
 

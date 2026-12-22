@@ -51,7 +51,7 @@ async function unpack(payload,{name,size,bytes,grid,gzip,sha256}){
     return data;
 }
 
-export async function mountWorld(engine,source,progress){
+export async function mountWorld(engine,source,progress,loadingSongs=[]){
     const base=new URL(source,document.baseURI);
     if(base.origin!==location.origin && base.protocol!=='https:')throw Error('Nezabezpečený zdroj mapy');
     const entries=await download(new URL('index.json',base),'Seznam souborů','no-cache',r=>r.json());
@@ -66,10 +66,21 @@ export async function mountWorld(engine,source,progress){
             if(local)reused+=entry.bytes;
             engine.copyToFS(entry.name,data);
             done+=entry.bytes;
-            progress(done,total,reused);
+            progress(done,total,reused,entry.name);
         }
     }
-    await Promise.all(Array.from({length:4},consume));
+    // The loading page serves these Ogg files directly. Reuse those URLs for
+    // the car radio instead of packing another copy with the city.
+    async function mountSong(file){
+        try{
+            const data=await download(new URL(file,document.baseURI),file,'force-cache',r=>r.arrayBuffer());
+            engine.copyToFS('/assets/Modrany.'+file,data);
+        }catch(error){
+            // Optional audio must not prevent a ride. The game skips an incomplete station.
+            console.warn('Rádio Intro',file,error);
+        }
+    }
+    await Promise.all([...Array.from({length:4},consume),...loadingSongs.map(mountSong)]);
     console.log('WORLD DATA',entries.length,done,'local',reused);
     // Only retire stale map entries after the entire new manifest succeeded.
     if(cache)try{

@@ -1,7 +1,7 @@
 export const config = /*json-start*/{
   "mainAssemblyName": "Metro.web.dll",
   "resources": {
-    "hash": "sha256-k9fupiHzKH574ZqwPjXpcS/ITHY/K58bAjj9odrW+F4=",
+    "hash": "sha256-shjAAKr+XT1RA3zWJBzyn/Yw47kdnfB35xkUGHDyy3g=",
     "jsModuleWorker": [
       {
         "name": "dotnet.native.worker.mjs"
@@ -20,7 +20,7 @@ export const config = /*json-start*/{
     "wasmNative": [
       {
         "name": "dotnet.native.wasm",
-        "hash": "sha256-Xg4SpTmZWKbVNX0j5XLS3EUcD44hRVfffDoZYrQ3Vr8="
+        "hash": "sha256-+qhwDzquUnf9CQL8nyMiY7cCWpqrvV7FQ8DkS5uQE4A="
       }
     ],
     "icu": [
@@ -86,7 +86,7 @@ export const config = /*json-start*/{
       {
         "virtualPath": "Metro.web.wasm",
         "name": "Metro.web.wasm",
-        "hash": "sha256-ZQGplNaH3EChB2WwDs3ottelWmlk5myXBsGoruyOs0Q="
+        "hash": "sha256-cPYwpPJB+N5T3JNEBo4P/J6RUvxLWSJ55K1mPc83vGg="
       },
       {
         "virtualPath": "Microsoft.CSharp.wasm",
@@ -116,7 +116,7 @@ export const config = /*json-start*/{
       {
         "virtualPath": "Modrany.wasm",
         "name": "Modrany.wasm",
-        "hash": "sha256-E93hEtoHlM5QKsn1pUDha/pAuWqMdYGlXj1AXsYGAS8="
+        "hash": "sha256-iqIWsnXlB5FxfObUCHygLJMfz3YGJcfI5tKneePZbH4="
       },
       {
         "virtualPath": "mscorlib.wasm",

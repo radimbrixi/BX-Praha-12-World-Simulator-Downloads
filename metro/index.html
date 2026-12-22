@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="cs">
 <meta charset="utf-8">
-<meta name="world-programs" content="0ef743ec5e48e9e156be7cc6e3ccdee3c9f8c19b4d9d7d5f4b934e7718543f6b">
 <meta name="packed" content=".gz.bin">
 <meta name="world-assets" content="./world/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,7 +10,8 @@
 * { box-sizing:border-box }
 body { margin:0; background:#0b1520; color:#f6fafc; overflow:hidden; font:16px 'Segoe UI',sans-serif }
 canvas { display:block; outline:none }
-#boot { position:fixed; inset:0; display:grid; place-items:center; background:#0b1520 }
+#hud-presses { position:fixed; inset:0; width:100%; height:100%; pointer-events:none }
+#boot { position:fixed; inset:0; display:grid; grid-template-rows:minmax(0,1fr) auto; place-items:center; background:#0b1520 }
 section { width:min(580px,86vw) }
 header { display:flex; align-items:center; gap:12px; letter-spacing:.13em; font-weight:650; font-size:14px }
 header .game-logo { display:block; flex:none; width:min(248px,47%); height:auto }
@@ -50,12 +50,33 @@ progress::-moz-progress-bar { background:#70f5c7 }
 output { display:block }
 .readout > span { position:absolute; inset:0 0 auto; white-space:pre; pointer-events:none }
 p { color:#b6c8d6; line-height:1.75; margin-top:14px }
+/* Reserve the last row from the first paint, even before the guide arrives. */
+#startup-log { grid-area:-2 / 1; place-self:end center; width:min(38em,96vw); height:4.5em;
+    display:flex; flex-direction:column; justify-content:flex-end; overflow:clip; margin:6px 0 1em;
+    font-size:clamp(12px,1vh,18px); line-height:1.5; color:#b1c6ce; padding-inline:1em;
+    pointer-events:none; user-select:none; animation:show-log 1.25s ease-in-out 5s both }
+@keyframes show-log { from { opacity:0; visibility:hidden } to { opacity:.65; visibility:visible } }
+#startup-log.stopped { animation:none; visibility:hidden }
+#startup-log > div { text-align:center; overflow-wrap:anywhere; flex:none }
+#startup-log:not(.history) > div:not(:last-child) { animation:expire .6s ease-out 2.4s both }
+@keyframes expire { from { opacity:.8 } to { opacity:0 } }
+#startup-log > div[hidden] { display:none }
+/* The compositor keeps the dots moving during synchronous WebGL uploads.
+   The full width is constant so the centered message never shifts. */
+.working { display:inline-block; overflow:hidden; vertical-align:bottom }
+.working::before { content:'...'; display:block; animation:dots 1.95s steps(3,end) infinite }
+#startup-log:not(.history) > div:last-child { padding-inline:.8em }
+#startup-log .working { position:absolute }
+#startup-log .working::before { transform:translateX(-100%); animation-delay:.65s }
+@keyframes dots { from { transform:translateX(-66.667%) } to { transform:translateX(33.333%) } }
+#boot:not(.city) section { max-height:100%; overflow-y:auto; padding:8px }
+#boot:not(.city) footer { margin-top:22px; padding-bottom:6px }
 kbd { color:white; border:1px solid #66798d; border-radius:4px; font:bold 15px monospace; padding:2px 7px }
 footer { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px 24px; color:#d5e0e9 }
-#boot.city { grid-template-rows:auto minmax(0,1fr); grid-template-columns:minmax(0,1fr); place-items:stretch }
+#boot.city { grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); place-items:stretch }
 .city iframe { width:100%; height:100%; border:0; color-scheme:dark }
 .city section { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto;
-    grid-template-areas:'brand status number play' 'brand bar bar play' 'credits bar bar play';
+    grid-template-areas:'brand status number play' 'brand bar bar play' 'credits . . play';
     gap:2px 22px; align-items:center; width:100%; padding:14px clamp(18px,4vw,112px) 18px; border-bottom:1px solid #334351 }
 .city header { grid-area:brand; font-size:12px; letter-spacing:.09em }
 .city header .game-logo { width:182px }
@@ -64,6 +85,8 @@ footer { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px 24px; color:#d5
 .city h1, .city .loading > span { display:none }
 .city .loading { grid-area:number; margin:0 }
 .city .track { grid-area:bar }
+.city header { align-self:center }
+.city footer { align-self:start }
 .city p { grid-area:status; margin:0; font-size:15px; line-height:1.35; overflow-wrap:anywhere }
 .city footer { grid-area:credits; margin:1px 0 0; font-size:12px }
 .city footer a { color:#b6c8d6 }
@@ -71,6 +94,22 @@ footer { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px 24px; color:#d5
     padding:12px 24px; background:#67f9c2; cursor:pointer; border-radius:6px }
 #enter:hover,#enter:focus-visible { background:white }
 .city.ready .track::after { display:none }
+.city.ready #enter { outline:2px solid #0b1520; outline-offset:0;
+    box-shadow:0 0 0 6px #ffcf69; animation:play-ring 1.15s ease-in-out infinite }
+@keyframes play-ring {
+    0%,100% { box-shadow:0 0 0 4px #37675d }
+    50% { box-shadow:0 0 0 6px #ffcf69,0 0 17px 4px #ffce6b80 }
+}
+@media (prefers-reduced-motion:reduce) { .city.ready #enter { animation:none } }
+#game-ready { width:min(440px,92vw); margin:auto; padding:24px; color:inherit; background:#101f29;
+    border-radius:14px; border:1px solid #48656b; box-shadow:0 15px 64px #0007 }
+#game-ready::backdrop { background:#04121cb5 }
+#game-ready h2 { margin:0; color:#67f9c2; font-size:24px; line-height:1.28 }
+#game-ready p { margin:12px 0 22px; color:#dae6ef; line-height:1.5 }
+#game-ready button { background:#67f9c2; border:none; font:700 17px 'Segoe UI',sans-serif;
+    color:#0b1520; padding:12px 30px; border-radius:7px; cursor:pointer }
+#game-ready button:focus-visible { outline:2px solid #fff; outline-offset:4px }
+#enter:active,#interrupted button:active,#game-ready button:active,#donate:active { background:#a5ffdf; box-shadow:inset 0 0 0 2px #218966 }
 @media (max-width:970px) {
     .city section { grid-template-columns:minmax(0,1fr) auto auto;
         grid-template-areas:'brand brand play' 'status number play' 'bar bar play'; gap:5px 12px; padding:10px 16px 13px }
@@ -88,6 +127,9 @@ footer { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px 24px; color:#d5
     .city footer { grid-area:credits; margin:0; justify-self:start }
     #enter { padding:7px 14px; font-size:15px }
     .city p { font-size:13px }
+    #startup-log { padding-inline:8px }
+    header .game-logo,.city header .game-logo { width:min(172px,42%) }
+    .city .readout { font-size:17px }
 }
 </style>
 <canvas id="canvas" tabindex="0" aria-label="Simulátor metra Praha"></canvas>
@@ -96,6 +138,11 @@ footer { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px 24px; color:#d5
   <h2 id="interruption">Hra se zastavila</h2>
   <p id="reason"></p>
   <button type="button" autofocus>Načíst hru znovu</button>
+</dialog>
+<dialog id="game-ready" aria-labelledby="ready-title" aria-describedby="ready-help">
+  <h2 id="ready-title">Hra je načtená a připravená ke spuštění.</h2>
+  <p id="ready-help">Můžeš dál číst průvodce. Až budeš chtít začít, stiskni nahoře tlačítko <strong>Hrát</strong>.</p>
+  <button type="button" autofocus>Rozumím</button>
 </dialog>
 <main id="boot">
   <section>
@@ -272,15 +319,124 @@ footer { margin-top:38px; display:flex; flex-wrap:wrap; gap:12px 24px; color:#d5
     <h1>Opatov <span aria-hidden="true">→</span> Háje</h1>
     <div class="loading"><span>Odhad průběhu</span><div class="readout"><output aria-live="off">0,00 %</output><span aria-hidden="true"></span></div></div>
     <div class="track"><progress aria-label="Načítání" max="100" value="0"></progress></div>
-    <p role="status">Načítám soupravu M1 a trať…</p>
+    <p role="status"><span>Načítám herní prostředí</span><span class="working" aria-hidden="true"></span></p>
     <footer><span><kbd>E</kbd> Dveře</span><span><kbd>W</kbd> Rozjezd</span><span><kbd>S</kbd> Brzda</span><span><kbd>M</kbd> Plán jízdy</span><a href="./credits/" target="_blank" rel="noopener" style="color:inherit">Podklady a licence</a></footer>
     <noscript>Ke spuštění hry je potřeba JavaScript.</noscript>
   </section>
+  <div id="startup-log" role="log" aria-live="off" aria-label="Průběh načítání"></div>
 </main>
-<script defer src="godot.js?packed=bb2bd866caa67c5a"></script>
+<script defer src="godot.js?packed=2e55cafca1831c39"></script>
 <script>
-const boot = document.querySelector('#boot'), bar = boot.querySelector('progress'), statusText = boot.querySelector('p');
+const boot = document.querySelector('#boot'), bar = boot.querySelector('progress'), statusText = boot.querySelector('p span');
 const percent=boot.querySelector('output');
+const options=new URLSearchParams(location.search);
+const world=options.has('world') && document.querySelector('meta[name=world-assets]')?.content;
+if(world){
+    document.title='BX Praha 12 · Modřany';
+    boot.querySelector('header strong').textContent='Město';
+    boot.querySelector('h1').textContent='Modřany';
+    boot.querySelectorAll('footer span').forEach(span=>span.remove());
+    boot.classList.add('city');
+}
+// Start before the deferred engine script and DOMContentLoaded.
+const log=boot.querySelector('#startup-log');
+const epoch=performance.now();
+const headerDots=boot.querySelector('p .working');
+let stopped=false,activity='';
+const entries=[];
+let historyEnd=null;
+function fitLog(){
+    // Keep complete messages on narrow displays, including wrapped lines.
+    const rows=[...log.children].reverse();
+    for(const row of rows)row.hidden=false;
+    const heights=rows.map(row=>row.getBoundingClientRect().height);
+    let remaining=log.clientHeight+.5;
+    rows.forEach((row,i)=>{
+        remaining-=heights[i];
+        row.hidden=i>0 && remaining<0;
+    });
+}
+const logResize=new ResizeObserver(fitLog);
+logResize.observe(log);
+function renderLog(){
+    const end=historyEnd??entries.length;
+    const now=performance.now();
+    const rows=[];
+    log.classList.toggle('history',historyEnd!==null);
+    for(let i=Math.max(0,end-3);i<end;i++){
+        const {at,detail}=entries[i];
+        const row=document.createElement('div');
+        row.textContent=detail;
+        if(historyEnd===null && i===end-1)row.append(headerDots.cloneNode());
+        // New events and a return from history must not restart old fades.
+        if(historyEnd===null)row.style.animationDelay=(2400-(now-at))+'ms';
+        rows.push(row);
+    }
+    log.replaceChildren(...rows);
+    fitLog();
+}
+// Leave clicks, focus and keyboard navigation with the game and its guide.
+function overLog(point){
+    if(stopped || !point || performance.now()-epoch<5000)return false;
+    const box=log.getBoundingClientRect();
+    return point.clientX>=box.left && point.clientX<box.right && point.clientY>=box.top && point.clientY<box.bottom;
+}
+function browseHistory(distance){
+    const page=log.querySelectorAll('div:not([hidden])').length;
+    const target=Math.max(page,(historyEnd??entries.length)+distance);
+    historyEnd=target>=entries.length?null:target;
+    renderLog();
+}
+const gestures=new AbortController();
+boot.addEventListener('wheel',e=>{
+    if(e.ctrlKey || !e.deltaY || !overLog(e))return;
+    const lines=e.deltaMode===0?Math.max(1,Math.round(Math.abs(e.deltaY)/120)):e.deltaMode===1?1:3;
+    browseHistory(Math.sign(e.deltaY)*lines);
+    e.preventDefault();
+},{passive:false,signal:gestures.signal});
+let touchY;
+boot.addEventListener('touchstart',e=>{
+    touchY=e.touches.length===1 && overLog(e.touches[0])?e.touches[0].clientY:null;
+},{passive:true,signal:gestures.signal});
+boot.addEventListener('touchmove',e=>{
+    if(touchY==null || e.touches.length!==1)return;
+    const lines=Math.trunc((touchY-e.touches[0].clientY)/24);
+    if(lines){
+        browseHistory(lines);
+        touchY-=lines*24;
+    }
+    e.preventDefault();
+},{passive:false,signal:gestures.signal});
+function report(detail,title){
+    if(stopped)return;
+    if(title)statusText.textContent=title.replace(/…$/,'');
+    if(detail===activity)return;
+    activity=detail;
+    entries.push({at:performance.now(),detail});
+    if(historyEnd===null)renderLog();
+}
+function assetGroup(path){
+    if(/-texture-|overview|\/photo\/|ortho/.test(path))return 'Letecké snímky';
+    if(/-mesh|terrain|floor|relief|canopy/.test(path))return 'Terén a výškový model';
+    if(/facade|Homes|buildings/i.test(path))return 'Domy a fasády';
+    if(/Radio|\.ogg$|Nash|Kvintesence/.test(path))return 'Hudba a rádio';
+    if(/Speech|Voices|Kasandra|Transit|Crew/.test(path))return 'Hlasy a zvuky';
+    if(/Hiking/.test(path))return 'Turistické trasy';
+    if(/\.data\/rail\//.test(path))return 'Železnice';
+    return 'Podklady města';
+}
+report('Čekám na herní modul');
+function stopLog(){
+    if(stopped)return;
+    stopped=true;
+    gestures.abort();
+    logResize.disconnect();
+    entries.length=0;
+    headerDots.remove();
+    log.querySelector('.working')?.remove();
+    log.classList.add('stopped');
+    for(const animation of log.getAnimations({subtree:true}))animation.cancel();
+}
 function displayProgress(work) {
     const p=Math.max(0,Math.min(1,work));
     return p<=.2 ? p*400 : 80+(p-.2)*25;
@@ -340,6 +496,7 @@ function paintProgress(complete=false){
 }
 const refresh=setInterval(paintProgress,80);
 function progressError(){
+    stopLog();
     clearInterval(refresh);
     stopDigits();
     document.querySelector('.loading')?.remove();
@@ -358,6 +515,55 @@ function releaseKeys() {
 window.addEventListener('blur', releaseKeys);
 canvas.addEventListener('blur', releaseKeys);
 document.addEventListener('visibilitychange', () => { if (document.hidden) releaseKeys(); });
+const loadingSongs=['Loading1.ogg','Loading2.ogg'];
+// Run independently of Godot. Both the engine and the city are still downloading.
+function playLoadingMusic(){
+    const song=document.createElement('audio');
+    let first=1;
+    try {
+        const key='bx-loading-song';
+        if(localStorage.getItem(key)==='1')first=2;
+        localStorage.setItem(key,String(first));
+    }catch{} // Private browsing can disable storage.
+    const input=new AbortController();
+    const options={signal:input.signal};
+    song.hidden=true;
+    song.volume=.5;
+    boot.append(song);
+    function resume(){
+        if(!input.signal.aborted && song.paused) song.play().catch(()=>{});
+    }
+    function next(){
+        song.src=loadingSongs[first-1];
+        first=3-first;
+        resume();
+    }
+    song.addEventListener('ended',next,options);
+    for(const type of ['pointerdown','pointerup','keydown'])window.addEventListener(type,resume,options);
+    next();
+    function stop(){
+        input.abort();
+        song.volume=0;
+        song.pause();
+    }
+    async function fade(){
+        input.abort();
+        const playing=!song.paused && song.currentTime>0;
+        if(playing){
+            const start=performance.now(),volume=song.volume;
+            while(!song.paused){
+                const t=Math.min(1,(performance.now()-start)/2000);
+                song.volume=volume*(1-t*t*(3-2*t));
+                if(t===1)break;
+                await new Promise(requestAnimationFrame);
+            }
+        }
+        stop();
+        return playing;
+    }
+    return {resume,stop,fade};
+}
+let loadingMusic;
 async function play() {
     // On a static host, let the worker isolate this directory before loading
     // WebAssembly. A server providing COOP and COEP needs no service worker.
@@ -367,7 +573,7 @@ async function play() {
         const workers = navigator.serviceWorker;
         if (workers.controller?.scriptURL === new URL('./isolation.js', location.href).href)
             throw Error('Prohlížeč nepovolil sdílenou paměť. Otevři odkaz v samostatné kartě.');
-        statusText.textContent = 'Připravuji vlákna pro zvuk a hru…';
+        report('Registruji službu pro sdílenou paměť','Připravuji vlákna pro zvuk a hru…');
         const registration = await workers.register('./isolation.js', {scope:'./'});
         await new Promise((resolve,reject) => {
             const timeout = setTimeout(()=>reject(Error('Spuštění zvukových vláken vypršelo. Obnov stránku.')),30000);
@@ -384,11 +590,15 @@ async function play() {
         return;
     }
     const args = ['--audio-output-latency','60'];
-    const options = new URLSearchParams(location.search);
-    const world = options.has('world') && document.querySelector('meta[name=world-assets]')?.content;
     let reading=false;
     const enter=document.createElement('button');
+    const readyDialog=document.querySelector('#game-ready');
+    readyDialog.querySelector('button').onclick=()=>readyDialog.close();
+    readyDialog.onclose=()=>{
+        if(boot.isConnected && !failed)enter.focus({preventScroll:true});
+    };
     function startPlaying(){
+        if(readyDialog.open || failed)return;
         boot.remove();
         canvas.inert=false;
         canvas.focus();
@@ -396,18 +606,17 @@ async function play() {
     }
     function onReading(event){
         if(event.origin===location.origin && event.source===boot.querySelector('#guide')?.contentWindow &&
-           event.data==='bx-guide-reading')reading=true;
+           event.data==='bx-guide-reading'){
+            reading=true;
+            loadingMusic?.resume();
+        }
     }
     const precompressedSuffix = document.querySelector('meta[name=packed]')?.content || '';
     if (world || options.has('telemetry')) args.push('--');
     if (world) {
         args.push('--world');
-        document.title='BX Praha 12 · Modřany';
         canvas.setAttribute('aria-label','Simulátor Prahy 12');
-        boot.querySelector('header strong').textContent='Město';
-        boot.querySelector('h1').textContent='Modřany';
-        boot.querySelectorAll('footer span').forEach(span=>span.remove());
-        boot.classList.add('city');
+        loadingMusic=playLoadingMusic();
         canvas.inert=true;
         enter.id='enter';
         enter.textContent='Hrát ▶';
@@ -416,19 +625,28 @@ async function play() {
         boot.querySelector('section').append(enter);
         const guide=document.createElement('iframe');
         guide.id='guide';
-        guide.title='Co se dá hrát a jak získat všech 106 bodů SCORE';
+        guide.title='Co se dá hrát a jak získat všech 112 bodů SCORE';
         guide.src='./pruvodce/';
         window.addEventListener('message',onReading);
         boot.append(guide);
-        statusText.textContent='Načítám herní prostředí…';
+        report('Otevírám průvodce městem');
     }
     if (options.has('telemetry')) {
         args.push('--metro-telemetry');
         if (options.has('audio-stall')) args.push('--metro-audio-stall');
     }
     if (!window.Engine) throw Error('Nelze načíst herní modul. Otevři stránku přes HTTP.');
+    report('Ověřuji podporu herních vláken');
     const missing = Engine.getMissingFeatures({threads:true});
     if (missing.length) throw Error(missing.join(', '));
+    report('Připravuji ovládání hry');
+    try { window.bxHud=(await import('./HudFeedback.mjs')).watchHud(canvas); }
+    catch(e){
+        // The music and menu still need the loader gate without button effects.
+        window.bxHud={playing:()=>!canvas.inert && !document.hidden && !boot.isConnected,layout(){},reset(){}};
+        console.warn('Odezva ovládání není dostupná',e.message);
+    }
+    report('Zjišťuji velikost herních souborů');
     const fileSizes = await fetch('twodog.sizes.json').then(r=>r.ok ? r.json() : {});
     let loadingWorld=false,startedAt=0,pulse,finished=false,actionTimer;
     const busy=document.querySelector('#busy');
@@ -438,6 +656,9 @@ async function play() {
     function stopGame(reason){
         if(failed)return;
         failed=finished=true;
+        stopLog();
+        loadingMusic?.stop();
+        window.bxHud?.reset();
         programs.abort();
         clearInterval(refresh);
         clearInterval(pulse);
@@ -446,6 +667,7 @@ async function play() {
         busy.hidden=true;
         if(document.pointerLockElement===canvas)document.exitPointerLock();
         canvas.inert=true;
+        if(readyDialog.open)readyDialog.close();
         interrupted.querySelector('p').textContent=reason+' Neuložený průběh jízdy se může ztratit.';
         interrupted.querySelector('button').onclick=()=>location.reload();
         interrupted.oncancel=e=>e.preventDefault();
@@ -479,21 +701,24 @@ async function play() {
             catch {denied=true;pending=false;}
         };
     }
-    const show = (success=true) => {
-        if(finished)return;
+    const show = async (success=true) => {
+        if(finished || stopped)return;
         finished=true;
+        stopLog();
         clearInterval(refresh);
         clearInterval(pulse);
         programs.abort();
         if(success){paintProgress(true);statusText.textContent='Připraveno';}
+        const faded=await loadingMusic?.fade();
         setTimeout(()=>{
             if(failed)return;
             if(success && world && reading){
                 boot.classList.add('ready');
                 enter.hidden=false;
+                readyDialog.showModal();
                 statusText.textContent='Hra je připravená. Můžeš číst dál.';
             }else startPlaying();
-        },success?160:0);
+        },!success?0:world && faded?2000:160);
     };
     const stages={
         SKY:[.21,.34,22000,'Načítám terén a ulice'],
@@ -504,7 +729,6 @@ async function play() {
         BUILT:[.86,.97,95000,'Vykresluji ulice a vozidla'],
         VIEW:[.97,1,18000,'Vykresluji úvodní pohled']
     };
-    let phase='Připravuji město';
     const engine = new Engine({executable:'godot',canvasResizePolicy:2,focusCanvas:!world,args,fileSizes,precompressedSuffix,
         persistentPaths:world?['/userfs','/Saves']:['/userfs'],
         onPrintError(...line) {
@@ -525,9 +749,15 @@ async function play() {
                 return;
             }
             console.log(...line);
+            if(message.startsWith(world?'WORLD STEP ':'METRO STEP ')){
+                report(message.slice(11));
+                return;
+            }
             if(world && message.startsWith('WORLD ')){
+                if(message==='WORLD FAILED'){stopGame('Město se nepodařilo načíst.');return;}
+                if(finished || stopped)return;
                 const stage=stages[message.slice(6)];
-                if(stage){advance(...stage);phase=stage[3];}
+                if(stage){advance(...stage);report(stage[3],stage[3]+'…');}
                 if(message==='WORLD SKY'){
                     // The WebGL context now exists. Warm the same programs while
                     // the world is built, without delaying a browser that lacks KHR.
@@ -538,17 +768,17 @@ async function play() {
                     });
                 }
                 if(message==='WORLD READY')show();
-                if(message==='WORLD FAILED')stopGame('Město se nepodařilo načíst.');
             }
         },
         onProgress(done,total) {
-            if(loadingWorld)return;
+            if(loadingWorld || finished || stopped)return;
             if (total>0) {
                 const part=Math.min(1,done/total);
                 advance(part*(world?.04:.2),world?.05:part===1?1:.2,world?7000:12000);
             }
-            if (done===total && total>0) statusText.textContent=world?'Připravuji město…':'Připravuji kabinu na Opatově…';
+            if(done===total && total>0)report('Spouštím herní modul',world?'Připravuji město…':'Připravuji kabinu na Opatově…');
         }});
+    report('Načítám soubory herního modulu',world?'Načítám herní prostředí…':'Načítám soupravu M1 a trať…');
     if (!world && Engine.reportsFrames) {
         window.addEventListener('2dog:frame',function frame(event) {
             if (event.detail<3) return;
@@ -562,23 +792,31 @@ async function play() {
         window.bxCinema=createCinema(canvas);
         await engine.init('godot');
         loadingWorld=true;
-        await mountWorld(engine,world,(done,total,local=0)=>{
+        report('Načítám seznam mapových podkladů','Načítám město…');
+        let lastTransfer=performance.now();
+        await mountWorld(engine,world,(done,total,local=0,path='')=>{
+            if(finished || stopped)return;
             advance(.05+.15*done/total,.20,25000);
             statusText.textContent='Město · '+Math.round(done/1e6)+' z '+Math.round(total/1e6)+' MB'+
                 (local?' · '+Math.round(local/1e6)+' MB z disku':'');
-        });
+            if(!done)report('Připravuji soubory města');
+            else if(done===total || performance.now()-lastTransfer>=900){
+                lastTransfer=performance.now();
+                report(assetGroup(path)+' · celkem načteno '+Math.round(done/1e6)+' MB');
+            }
+        },loadingSongs);
+        if(finished)return;
         advance(.20,.21,5000);
         startedAt=performance.now();
-        pulse=setInterval(()=>{
+        if(options.has('telemetry'))pulse=setInterval(()=>{
             const seconds=Math.floor((performance.now()-startedAt)/1000);
-            statusText.textContent=phase+' · '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
-            if(options.has('telemetry') && seconds%15===0)
-                console.log('WORLD HEAP',seconds,engine.rtenv?.HEAPU8?.buffer.byteLength);
-        },1000);
-        statusText.textContent='Připravuji terén, ulice a dopravu…';
+            console.log('WORLD HEAP',seconds,engine.rtenv?.HEAPU8?.buffer.byteLength);
+        },15000);
+        report('Spouštím simulaci města','Připravuji terén, ulice a dopravu…');
     }
     try { await engine.startGame({}); }
     catch(error) { clearInterval(pulse); throw error; }
+    if (!world && Engine.reportsFrames)report('Vykresluji kabinu ve stanici Opatov');
     if (!world && !Engine.reportsFrames) show();
     if(world){
         const sync=()=>!failed && engine.rtenv?.FS?.syncfs(false,error=>{if(error)console.error(error);});
@@ -588,6 +826,7 @@ async function play() {
     }
 }
 window.addEventListener('DOMContentLoaded',()=>play().catch(error=>{
+    loadingMusic?.stop();
     console.error(error);
     progressError();
     statusText.textContent='Hru se nepodařilo spustit. '+error.message;

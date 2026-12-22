@@ -9,6 +9,8 @@
 
 **Vývojová alfa · 0.26.12.22.1 · Windows x64 · Čeština**
 
+**Přechod na alfu 0.26.12.22.1** — Ve hře otevři **Ctrl + U** a klávesou **G** přejdi na GitHub. Zálohuj složku `Saves`, ukonči hru a stáhni ZIP nebo MSI. Automatický instalátor přes **U → Enter** přijímá jen stabilní vydání.
+
 Vypluj v kánoi z Komořan, dovez novou soupravu M1 do Kačerova nebo si zahraj golf. [Šest nových činností](navody/skore.md#nové-činnosti) najdeš na konci sbírky SCORE. [Přehled vydání](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/tag/0.26.12.22.1)
 
 **[Oficiální stránka hry](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/)** &nbsp; · &nbsp; **[▶ Hrát celé město · webová beta](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/?world)** &nbsp; · &nbsp; **[▶ Hrát pouze metro](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/)** &nbsp; · &nbsp; **[DONATE](PODPORA.md)**

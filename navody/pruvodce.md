@@ -154,7 +154,9 @@ Hra zapisuje skóre do `Saves/skore.json` při odměně, po 30 sekundách hraní
 
 ## Aktualizace a soukromí
 
-Přes **Ctrl + U** otevři služby. **R** znovu zkontroluje verzi. Když je dostupná novější, přes **U** zobrazíš podrobnosti. Po potvrzení **Enter** se v podporovaném balíčku pro Windows hra ukončí a aktualizátor připraví novou složku vedle původní. Přes **G** najdeš vydání na GitHubu.
+Přes **Ctrl + U** otevři služby. **R** znovu zkontroluje verzi.
+
+**Přechod na alfu 0.26.12.22.1** — Ve hře otevři **Ctrl + U** a klávesou **G** přejdi na GitHub. Zálohuj složku `Saves`, ukonči hru a stáhni ZIP nebo MSI. Automatický instalátor přes **U → Enter** přijímá jen stabilní vydání. [Návod pro Windows](instalace.md)
 
 ![Nabídka aktualizací a dobrovolných statistik](../snimky/online-sluzby.png)
 

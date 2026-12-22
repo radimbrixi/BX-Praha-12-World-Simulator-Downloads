@@ -4,6 +4,8 @@
 
 **Windows x64 · vývojová alfa 0.26.12.22.1**
 
+**Přechod na alfu 0.26.12.22.1** — Ve hře otevři **Ctrl + U** a klávesou **G** přejdi na GitHub. Zálohuj složku `Saves`, ukonči hru a stáhni ZIP nebo MSI. Automatický instalátor přes **U → Enter** přijímá jen stabilní vydání.
+
 **Stav testování**
 
 Na testovacím počítači prošlo spuštění z nově rozbaleného ZIPu, výběr auta, jízda a načtení uloženého postupu v novém procesu. Instalace a odinstalace aktuální verze MSI na čistém systému Windows dosud čekají na ověření.

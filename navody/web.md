@@ -4,7 +4,7 @@
 
 [**Oficiální rozcestník**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/) · [**Spustit město**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/?world) · [**Spustit metro**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/) · [**Prohlédnout snímky a návod bez načítání hry**](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/pruvodce/)
 
-[Offline průvodce pro Windows · 112 činností · HTML · 30,3 MB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.22.1/BX-Praha-12-Pruvodce-SCORE-0.26.12.22.1.html). Webová verze má 106 činností. Soubor si ulož a otevři v prohlížeči. Všech 128 snímků je uvnitř, takže při čtení nepotřebuješ internet. Kliknutím na obrázek u jednotlivých kroků ho zvětšíš. Klávesou **Esc** se vrátíš k textu.
+[Offline průvodce pro Windows · 112 činností · HTML · 30,3 MB](https://github.com/radimbrixi/BX-Praha-12-World-Simulator-Downloads/releases/download/0.26.12.22.1/BX-Praha-12-Pruvodce-SCORE-0.26.12.22.1.html). Webová verze má 112 činností. Soubor si ulož a otevři v prohlížeči. Všech 128 snímků je uvnitř, takže při čtení nepotřebuješ internet. Kliknutím na obrázek u jednotlivých kroků ho zvětšíš. Klávesou **Esc** se vrátíš k textu.
 
 ## První spuštění
 
@@ -12,7 +12,7 @@ Na počítači otevři odkaz v samostatné kartě Brave. Použij běžný profil
 
 | Varianta | Kdy ji vybrat | První kroky |
 | --- | --- | --- |
-| [Celé město](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/?world) | Chceš vyzkoušet více z celkem 112 činností. První start přenese přibližně 970 MB a příprava scény zabere několik minut. | Po vstupu klikni do hry pro zvuk. Stiskni **1** pro kolo, podrž **W** a otevři mapu přes **M**. V **F1** najdeš další činnosti. |
+| [Celé město](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/?world) | Chceš vyzkoušet více z celkem 112 činností. První start přenese přibližně 975 MB a příprava scény zabere několik minut. | Po vstupu klikni do hry pro zvuk. Stiskni **1** pro kolo, podrž **W** a otevři mapu přes **M**. V **F1** najdeš další činnosti. |
 | [Pouze metro](https://radimbrixi.github.io/BX-Praha-12-World-Simulator-Downloads/metro/) | Chceš jezdit metrem bez stahování povrchu města. | Začínáš na Opatově. Klikni do hry, zavři dveře přes **E** a podrž **W**. **S** brzdí. Přes **F1 → L** vyber jinou linku, stanici a soupravu. |
 
 ## Zatímco se město připravuje
